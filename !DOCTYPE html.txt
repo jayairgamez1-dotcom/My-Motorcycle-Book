@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Motorcycle Book - Spec Deck</title>
+    <style>
+        :root {
+            --bg-color: #0f0f11;
+            --card-bg: #19191e;
+            --accent-gold: #f39c12;
+            --text-main: #f4f7f6;
+            --text-muted: #8e9297;
+            --border-color: #26262b;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .header {
+            text-align: center;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+        h1 { color: var(--accent-gold); margin-bottom: 5px; font-size: 2.5rem; }
+        .controls {
+            width: 100%;
+            max-width: 1200px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+        .search-bar {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 20px;
+            background: #222227;
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.3s;
+        }
+        .search-bar:focus { border-color: var(--accent-gold); }
+        .filter-tags { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+        .tag-btn {
+            background: #222227;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .tag-btn.active, .tag-btn:hover {
+            background: var(--accent-gold);
+            color: #000;
+            border-color: var(--accent-gold);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            width: 100%;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+        }
+        .bike-title {
+            color: var(--accent-gold);
+            font-size: 1.25rem;
+            font-weight: bold;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+        .highlight-box {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(255,255,255,0.02);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+        .stat-group { margin-bottom: 12px; font-size: 0.95rem; line-height: 1.4; }
+        .label {
+            color: var(--text-muted);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 2px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .value { color: var(--text-main); }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>My Motorcycle Book</h1>
+        <p style="color: var(--text-muted);">Interactive digital database of classic, modern, hyper, and electric specifications.</p>
+    </div>
+
+    <div class="controls">
+        <input type="text" id="searchInput" class="search-bar" placeholder="Search models or specs...">
+        <div class="filter-tags">
+            <button class="tag-btn active" onclick="filterCategory('all')">All Bikes</button>
+            <button class="tag-btn" onclick="filterCategory('hyper')">Hyperbike / Forced Induction</button>
+            <button class="tag-btn" onclick="filterCategory('superbike')">Superbike / Track</button>
+            <button class="tag-btn" onclick="filterCategory('naked')">Hyper-Naked / Street</button>
+            <button class="tag-btn" onclick="filterCategory('classic')">Classic / 90s & 80s</button>
+            <button class="tag-btn" onclick="filterCategory('cruiser')">Cruiser</button>
+            <button class="tag-btn" onclick="filterCategory('electric')">Electric</button>
+        </div>
+    </div>
+
+    <div class="grid" id="bikeGrid">
+
+        <!-- KAWASAKI NINJA H2R -->
+        <div class="card" data-type="hyper">
+            <div class="bike-title">Kawasaki Ninja H2R (2026)</div>
+            <div class="highlight-box">
+                <div><span class="label">Displacement</span><span class="value">998 cc</span></div>
+                <div><span class="label">Top Speed</span><span class="value">240 mph (386.2 km/h)</span></div>
+            </div>
+            <div class="stat-group"><span class="label">0 - 60 mph</span><span class="value">2.93 seconds</span></div>
+            <div class="stat-group"><span class="label">0 - 100 mph</span><span class="value">5.12 seconds</span></div>
+            <div class="stat-group"><span class="label">Engine & Turbo</span><span class="value">Liquid-cooled, 4-stroke inline 4-cylinder DOHC 16-valve Centrifugal Supercharged</span></div>
+            <div class="stat-group"><span class="label">Configuration</span><span class="value">4 Pistons, 6-speed dog-ring transmission with Kawasaki Quick Shifter (KQS)</span></div>
+            <div class="stat-group"><span class="label">Body & Screen</span><span class="value">Lightweight carbon fiber fairing bodywork with dual-inject winglets, fixed polycarbonate screen</span></div>
+        </div>
+
+        <!-- KTM 1390 SUPER DUKE R EVO -->
+        <div class="card" data-type="naked">
+            <div class="bike-title">KTM 1390 Super Duke R Evo (2026)</div>
+            <div class="highlight-box">
+                <div><span class="label">Displacement</span><span class="value">1350 cc</span></div>
+                <div><span class="label">Top Speed</span><span class="value">168 mph / 186 mph max</span></div>
+            </div>
+            <div class="stat-group"><span class="label">0 - 60 mph</span><span class="value">3.2 seconds</span></div>
+            <div class="stat-group"><span class="label">0 - 100 mph</span><span class="value">5.6 seconds</span></div>
+            <div class="stat-group"><span class="label">Engine & Valvetrain</span><span class="value">Liquid-cooled, 4-stroke, 75-degree V-twin LC8 engine with Camshift technology</span></div>
+            <div class="stat-group"><span class="label">Configuration</span><span class="value">2 Pistons, 6-speed transmission with Quickshifter+ and PASC slipper clutch</span></div>
+            <div class="stat-group"><span class="label">Body & Dash</span><span class="value">Ultra-minimalist naked streetfighter plastic tank shrouds, exposed steel trellis frame, 5" TFT</span></div>
+        </div>
+
+        <!-- YAMAHA MT-09 -->
+        <div class="card" data-type="naked">
+            <div class="bike-title">Yamaha MT-09 Cyan Storm (2021)</div>
+            <div class="highlight-box">
+                <div><span class="label">Displacement</span><span class="value">890 cc</span></div>
+                <div><span class="label">Top Speed</span><span class="value">145 mph (233.3 km/h)</span></div>
+            </div>
+            <div class="stat-group"><span class="label">0 - 60 mph</span><span class="value">3.3 seconds</span></div>
+            <div class="stat-group"><span class="label">0 - 100 mph</span><span class="value">5.8 seconds</span></div>
+            <div class="stat-group"><span class="label">Engine & Mods</span><span class="value">Liquid-cooled, 4-stroke, inline 3-cylinder CP3 DOHC; Full aftermarket titanium exhaust system</span></div>
+            <div class="stat-group"><span class="label">Gearbox / Accents</span><span class="value">6-speed constant mesh with QSS; Bar-end mirrors, custom turquoise grips, tail tidy</span></div>
+        </div>
+
+        <!-- YAMAHA FZR 1000 EXUP -->
+        <div class="card" data-type="classic">
+            <div class="bike-title">Yamaha FZR 1000 EXUP (1993)</div>
+            <div class="highlight-box">
+                <div><span class="label">Displacement</span><span class="value">1002 cc</span></div>
+                <div><span class="label">Top Speed</span><span class="value">170 mph (273.5 km/h)</span></div>
+            </div>
+            <div class="stat-group"><span class="label">0 - 60 mph</span><span class="value">2.7 seconds</span></div>
+            <div class="stat-group"><span class="label">0 - 100 mph</span><span class="value">5.6 seconds</span></div>
+            <div class="stat-group"><span class="label">Engine Layout</span><span class="value">Liquid-cooled, 4-stroke, transverse inline-4, DOHC 20-valve (5 valves per cylinder)</span></div>
+            <div class="stat-group"><span class="label">Gearbox / Exhaust</span><span class="value">5-speed constant mesh transmission paired with mechanical EXUP servo system</span></div>
+            <div class="stat-group"><span class="label">Body Style</span><span class="value">Full classic 90s vintage aerodynamic plastic fairings with dual "fox-eye" headlights</span></div>
+        </div>
+
+        <!-- BMW M 1000 RR -->
+        <div class="card" data-type="superbike">
